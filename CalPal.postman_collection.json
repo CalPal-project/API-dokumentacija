@@ -1,0 +1,508 @@
+{
+	"info": {
+		"_postman_id": "a8d6dc46-b7ec-4cd1-9282-94168b3388cc",
+		"name": "CalPal",
+		"description": "Dokumentacija za API-je spletne aplikacije CalPal",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49281452",
+		"_collection_link": "https://andrejaz-038e3236-5506995.postman.co/workspace/Andreja-Ziberna's-Workspace~61bd55e0-e8fe-4ea3-8e63-904c359892d6/collection/49281452-a8d6dc46-b7ec-4cd1-9282-94168b3388cc?action=share&source=collection_link&creator=49281452"
+	},
+	"item": [
+		{
+			"name": "UserManagment",
+			"item": [
+				{
+					"name": "Register request",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/auth/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						},
+						"description": "## Pregled\n\nRegistracija novega uporabniškega računa.\n\n**Metoda in pot**\n\n- `POST /api/auth/register`\n    \n\n**Pričakovano telo zahteve (JSON)**  \nPošljite JSON objekt z naslednjimi polji:\n\n- `email` (string): E‑poštni naslov uporabnika; mora biti veljaven in unikaten.\n    \n- `username` (string): Uporabniško ime, ki ga uporabnik uporablja za kasnjše prijave.\n    \n- `password` (string): Geslo uporabnika\n    \n- `firstName` (string): Ime uporabnika.\n    \n- `lastName` (string): Priimek uporabnika.\n    \n\n> Opomba: Dejanska imena polj in pravila validacije so odvisna od implementacije zalednega sistema. Po potrebi prilagodite, da bodo ustrezala vaši API implementaciji. \n  \n\n**Primer telesa zahteve**\n\n``` json\n{\n  \"username\": \"AnaNovak\",\n  \"password\": \"M0cnoGeslo!\",\n  \"email\": \"uporabnik@example.com\",\n  \"firstName\": \"Ana\",\n  \"lastName\": \"Novak\"\n}\n\n ```"
+					},
+					"response": []
+				},
+				{
+					"name": "Login request",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\": \"testUser\",\r\n    \"password\": \"psw\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "## Pregled\n\nTa zahteva kliče **končno točko za prijavo uporabnika**, ki se uporablja za preverjanje obstoječih uporabnikov.\n\n- **Namen:** Preveri uporabniško ime in geslo ter ob uspehu vrne podatke za avtentikacijo (token)\n    \n- **Vloga končne točke:** Prvi korak v avtentikacijskem toku – uporabimo jo za pridobitev žetona, ki ga nato pošiljamo v nadaljnjih klicih API-ja.\n    \n\n---\n\n## Podrobnosti zahteve\n\n- **Metoda:** `POST`\n    \n- **URL:** `http://localhost:8081/api/auth/login`\n    \n- **Telo:** surov (raw) JSON\n    \n\n### Telo zahteve (JSON)\n\nPošlji objekt z naslednjimi polji:\n\n- `username` (string, obvezno) – uporabniško ime.\n    \n- `password` (string, obvezno) – geslo v navadnem besedilu  \n    (v produkciji mora biti prenos zaščiten z HTTPS).\n    \n\n---\n\n### Primer Login Request\n\n``` json\n{\n  \"username\": \"testUser\",\n  \"password\": \"psw\"\n}\n\n ```"
+					},
+					"response": []
+				},
+				{
+					"name": "Avtentikacija",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8081/api/auth/validate_token",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"auth",
+								"validate_token"
+							]
+						},
+						"description": "## Pregled\n\nValidacija uporabniškega žetona (token)\n\n**Metoda in pot**\n\n- `POST /api/auth/validate_token`\n    \n\n**Pričakovano telo zahteve:**\n\nPošiljamo header:\n\n`Authorization: Bearer` – veljaven JWT žeton, ki ga strežnik podpira za avtentikacijo."
+					},
+					"response": []
+				},
+				{
+					"name": "Pridobitev uporabnika",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/auth/getUser",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"auth",
+								"getUser"
+							]
+						},
+						"description": "## Pregled\n\nIz aktivnega žetona dobimo potrebne informacija o uporabniku.\n\n**Metoda in pot**\n\n- `GET /api/auth/getUser`\n    \n\n**Pričakovano telo zahteve:**\n\nPošiljamo header:\n\n`Authorization: Bearer` – veljaven JWT žeton, ki ga strežnik podpira za avtentikacijo."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Meal Managment",
+			"item": [
+				{
+					"name": "Pridobitev hrane iz podatkovne baze",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/getFood",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"getFood"
+							]
+						},
+						"description": "## Pregled\n\nIz podatkovne baze dobimo hrano z podanim id-jem.\n\n**Metoda in pot**\n\n- `GET http://localhost:8082/api/getFood`\n    \n\n**Pričakovano telo zahteve:**\n\n`id` (obvezno): identifikator hrane, ki ga mora odjemalec podati v zahtevi (npr. kot query parameter `?id=` ali potni parameter), da lahko strežnik vrne ustrezen zapis iz podatkovne baze."
+					},
+					"response": []
+				},
+				{
+					"name": "Dodajanje obroka",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/addMeal",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"addMeal"
+							]
+						},
+						"description": "## Pregled\n\nZ klicem dodajamo obrok za podanega uporabnika v podatkovno bazo.\n\n**Metoda in pot**\n\n- `POST http://localhost:8082/api/addMeal`\n    \n\n**Pričakovano telo zahteve:**\n\nKot parameter pošiljamo \"Create Meal Request\", ki je JSON datoteka z vsemi potrebnimi informacijami o obroku.\n\nPrimer:\n\n``` json\n{\n  \"mealType\": \"Z\",\n  \"foods\": [\n    {\n      \"foodId\": 101,\n      \"amount\": 150,\n      \"unit\": \"g\"\n    },\n    {\n      \"foodId\": 202,\n      \"amount\": 1,\n      \"unit\": \"piece\"\n    }\n  ],\n  \"dateTime\": \"2025-01-18T12:30:00\",\n  \"calories\": 650.5,\n  \"userId\": 42\n}\n\n ```\n\nStartFragment\n\n**Opis polj**\n\n- `mealType`  \n    Tip obroka. Primeri:\n    \n    - `\"Z\"` – zajtrk\n        \n    - `\"K\"` – kosilo\n        \n    - `\"V\"` – večerja\n        \n    - `\"P\"` – prigrizek\n        \n- `foods`  \n    Seznam živil, ki sestavljajo obrok.\n    \n    - `foodId`  \n        ID živila v bazi (referenca na tabelo/entiteto Food).\n        \n    - `amount`  \n        Količina izbranega živila.\n        \n    - `unit` _(string, obvezno)_  \n        Enota količine (npr. `\"g\"`, `\"ml\"`, `\"piece\"` …).\n        \n- `dateTime`  \n    Datum in čas, kdaj je bil obrok zaužit, v formatu `YYYY-MM-DDThh:mm:ss`.\n    \n- `calories`  \n    Skupno število kalorij za ta obrok.\n    \n- `userId`  \n    ID uporabnika, kateremu ta obrok pripada (referenca na tabelo/entiteto Uporabnik)."
+					},
+					"response": []
+				},
+				{
+					"name": "Pridobitev Hrane iz podatkovne baze",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/findFood",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"findFood"
+							]
+						},
+						"description": "## Pregled\n\nIz podatkovne baze dobimo hrano glede na ime. Uporabljamo ga pri iskanju hrane v podatkovni bazi glede na uporabnikov vnos.\n\n**Metoda in pot**\n\n- `GET http://localhost:8082/api/findFood`\n    \n\n**Pričakovano telo zahteve:**\n\n- `ime` _(string)_  \n    Ime hrane, po katerem iščemo zapise v podatkovni bazi.  \n    Primer uporabe:\n    \n    - kot query parameter: `GET http://localhost:8082/api/findFood?ime=Apple`"
+					},
+					"response": []
+				},
+				{
+					"name": "Pridobitev obroka glede na datum",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/date",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"date"
+							]
+						},
+						"description": "## Pregled\n\nIz podatkovne baze dobimo seznam obrokov za specifičen datum.\n\n**Metoda in pot**\n\n- `GET http://localhost:8082/api/date`\n    \n\n**Pričakovano telo zahteve:**\n\nOba parametra sta obvezna in se podajata kot query parametra:\n\n- `date` _(String)_ – datum, za katerega pridobimo obroke.\n    \n- `userId` _(Long)_ – identifikator uporabnika, za katerega pridobimo obroke.\n    \n\n**Primer uporabe:**\n\n`GET http://localhost:8082/api/date?date=2025-12-15&userId=123`"
+					},
+					"response": []
+				},
+				{
+					"name": "Pridobimo današnje obroke",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/mealsToday",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"mealsToday"
+							]
+						},
+						"description": "## Pregled\n\nIz podatkovne baze dobimo seznam obrokov za današnji datum\n\n**Metoda in pot**\n\n- `GET http://localhost:8082/api/mealsToday`\n    \n\n**Pričakovano telo zahteve:**\n\n- `userId` _(Long, obvezno)_  \n    Identifikator uporabnika (tip Long), za katerega pridobimo obroke.\n    \n\n**Primer uporabe:**\n\n`GET http://localhost:8082/api/mealsToday?userId=123`"
+					},
+					"response": []
+				},
+				{
+					"name": "Izbris obroka",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/deleteMeal",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"deleteMeal"
+							]
+						},
+						"description": "## Pregled\n\nIz podatkovne baze izbrišemo obrok glede na id, ki je podan.\n\n**Metoda in pot**\n\n- `DELETE http://localhost:8082/api/deleteMeal`\n    \n\n**Pričakovano telo zahteve:**\n\n- `id` (Long): Identifikator obroka, katerega želimo izbrisati.\n    \n\n**Primer uporabe:**\n\n`DELETE http://localhost:8082/api/deleteMeal?id=123`"
+					},
+					"response": []
+				},
+				{
+					"name": "Posodobitev obroka",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/updateMeal",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"updateMeal"
+							]
+						},
+						"description": "## Pregled\n\nZ klicem posodabljamo že obstoječ obrok za podanega uporabnika v podatkovni bazi.\n\n**Metoda in pot**\n\n- `PUT http://localhost:8082/api/updateMeal`\n    \n\n**Pričakovano telo zahteve:**\n\nKot parameter pošiljamo \"Update Meal Request\", ki je JSON datoteka z vsemi potrebnimi informacijami o obroku.\n\nPrimer:\n\n``` json\n{\n  \"mealType\": \"Z\",\n  \"foods\": [\n    {\n      \"foodId\": 101,\n      \"amount\": 150,\n      \"unit\": \"g\"\n    },\n    {\n      \"foodId\": 202,\n      \"amount\": 1,\n      \"unit\": \"piece\"\n    }\n  ],\n  \"dateTime\": \"2025-01-18T12:30:00\",\n  \"calories\": 650.5,\n  \"userId\": 42\n}\n\n ```\n\nStartFragment\n\n**Opis polj**\n\n- `mealType`  \n    Tip obroka. Primeri:\n    \n    - `\"Z\"` – zajtrk\n        \n    - `\"K\"` – kosilo\n        \n    - `\"V\"` – večerja\n        \n    - `\"P\"` – prigrizek\n        \n- `foods`  \n    Seznam živil, ki sestavljajo obrok.\n    \n    - `foodId`  \n        ID živila v bazi (referenca na tabelo/entiteto Food).\n        \n    - `amount`  \n        Količina izbranega živila.\n        \n    - `unit` _(string, obvezno)_  \n        Enota količine (npr. `\"g\"`, `\"ml\"`, `\"piece\"` …).\n        \n- `dateTime`  \n    Datum in čas, kdaj je bil obrok zaužit, v formatu `YYYY-MM-DDThh:mm:ss`.\n    \n- `calories`  \n    Skupno število kalorij za ta obrok.\n    \n- `userId`  \n    ID uporabnika, kateremu ta obrok pripada (referenca na tabelo/entiteto Uporabnik)."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Goal Managment",
+			"item": [
+				{
+					"name": "Pridobi cilj",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/api/getGoal",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"getGoal"
+							]
+						},
+						"description": "## Pregled\n\nIz podatkovne baze dobimo cilj, glede na podan id.\n\n**Metoda in pot**\n\n- `GET http://localhost:8083/api/getGoal`\n    \n\n**Pričakovano telo zahteve:**\n\n`id` (obvezno): identifikator cilja v podatkovni bazi, ki ga mora odjemalec obvezno podati v zahtevi (npr. kot query parameter `?id=` ali potni parameter), da lahko strežnik vrne ustrezen zapis iz podatkovne baze."
+					},
+					"response": []
+				},
+				{
+					"name": "Dodajanje ciljev",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/api/addGoal",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"addGoal"
+							]
+						},
+						"description": "## Pregled\n\nZ klicem dodajamo cilj za podanega uporabnika v podatkovno bazo.\n\n**Metoda in pot**\n\n- `POST http://localhost:8083/api/addGoal`\n    \n\n**Pričakovano telo zahteve:**\n\nKot parameter pošiljamo \"Create Goal Request\", ki je JSON datoteka z vsemi potrebnimi informacijami o obroku.\n\nPrimer1 za \"Calorie goal\":\n\n``` json\n{\n  \"goalTitle\": \"Kalorični nadzor\",\n  \"goalType\": \"C\",\n  \"dateStart\": \"2025-02-01\",\n  \"dateEnd\": \"2025-02-28\",\n  \"status\": \"in progress\",\n  \"userId\": 42,\n  \"fitnessType\": null,\n  \"weeklyFitness\": null,\n  \"kms\": null,\n  \"steps\": null,\n  \"cals\": 2000,\n  \"eatenCals\": 0,\n  \"currWeight\": null,\n  \"goalWeight\": null,\n  \"weeklyFitnessDone\": 0.0,\n  \"kmsDone\": 0.0,\n  \"stepsDone\": 0,\n  \"startWeight\": null\n}\n\n ```\n\nPrimer2 za \"Fitness goal\":\n\n``` json\n{\n  \"goalTitle\": \"Tedenska vadba\",\n  \"goalType\": \"F\",\n  \"dateStart\": \"2025-01-20\",\n  \"dateEnd\": \"2025-02-20\",\n  \"status\": \"in progress\",\n  \"userId\": 42,\n  \"fitnessType\": \"R\",\n  \"weeklyFitness\": 4.0,\n  \"kms\": 20.0,\n  \"steps\": 30000,\n  \"cals\": null,\n  \"eatenCals\": null,\n  \"currWeight\": null,\n  \"goalWeight\": null,\n  \"weeklyFitnessDone\": 0.0,\n  \"kmsDone\": 0.0,\n  \"stepsDone\": 0,\n  \"startWeight\": null\n}\n\n ```\n\nPrimer3 za \"Goal Weight\":\n\n``` json\n{\n  \"goalTitle\": \"Znižanje telesne teže\",\n  \"goalType\": \"W\",\n  \"dateStart\": \"2025-01-15\",\n  \"dateEnd\": \"2025-03-15\",\n  \"status\": \"in progress\",\n  \"userId\": 42,\n  \"fitnessType\": null,\n  \"weeklyFitness\": null,\n  \"kms\": null,\n  \"steps\": null,\n  \"cals\": null,\n  \"eatenCals\": null,\n  \"currWeight\": 92.5,\n  \"goalWeight\": 85.0,\n  \"weeklyFitnessDone\": 0.0,\n  \"kmsDone\": 0.0,\n  \"stepsDone\": 0,\n  \"startWeight\": 92.5\n}\n\n ```"
+					},
+					"response": []
+				},
+				{
+					"name": "Pridobitev ciljev za uporabnika",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/api/allGoals",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"allGoals"
+							]
+						},
+						"description": "## Pregled\n\nIz podatkovne baze dobimo vse cilje za specificiranega uporabnika.\n\n**Metoda in pot**\n\n- `GET http://localhost:8083/api/allGoals`\n    \n\n**Pričakovano telo zahteve:**\n\n- `userId` (obvezno): identifikator uporabnika, za katerega želimo pridobiti cilje. Podan mora biti v zahtevi (npr. kot query parameter `?userId=` ali potni parameter), sicer strežnik ne more vrniti ciljev za specifičnega uporabnika."
+					},
+					"response": []
+				},
+				{
+					"name": "Preverjanje obstoja podanega tipa cilja",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/api/existsGoalType",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"existsGoalType"
+							]
+						},
+						"description": "## Pregled\n\nPreverjamo ali v podatkovni bazi za podanega uporabnika obstaja cilj podanega tipa.\n\n**Metoda in pot**\n\n- `GET http://localhost:8083/api/existsGoalType`\n    \n\n**Pričakovano telo zahteve:**\n\n- `goalType` (char, obvezno): tip cilja, katerega obstoj preverjamo (npr. kot query parameter `?goalType=`).\n    \n- `userId` (Long, obvezno): identifikator uporabnika, ker preverjamo cilj samo za specifičnega uporabnika (npr. kot query parameter `?userId=`)."
+					},
+					"response": []
+				},
+				{
+					"name": "Izbris Cilja",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/api/deleteGoal",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"deleteGoal"
+							]
+						},
+						"description": "## Pregled\n\nIz podatkovne baze brišemo cilj s podanim id-jem.\n\n**Metoda in pot**\n\n- `DELETE http://localhost:8083/api/deleteGoal`\n    \n\n**Pričakovano telo zahteve:**\n\n`id` (obvezno): identifikator cilja v podatkovni bazi, ki ga mora odjemalec obvezno podati v zahtevi (npr. kot query parameter `?id=` ali potni parameter), da lahko strežnik izbriše ustrezen zapis iz podatkovne baze."
+					},
+					"response": []
+				},
+				{
+					"name": "Posodobitev Cilja",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/api/updateGoal",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"updateGoal"
+							]
+						},
+						"description": "## Pregled\n\nZ klicem posodabljamo cilj za podanega uporabnika v podatkovni bazi.\n\n**Metoda in pot**\n\n- `PUT http://localhost:8083/api/updateGoal`\n    \n\n**Pričakovano telo zahteve:**\n\nKot parameter pošiljamo \"Update Goal Request\", ki je JSON datoteka z vsemi potrebnimi informacijami o obroku.\n\nPrimer za \"Calorie goal\":\n\n``` json\n{\n  \"goalTitle\": \"Kalorični nadzor\",\n  \"goalType\": \"C\",\n  \"dateStart\": \"2025-02-01\",\n  \"dateEnd\": \"2025-02-28\",\n  \"status\": \"in progress\",\n  \"userId\": 42,\n  \"fitnessType\": null,\n  \"weeklyFitness\": null,\n  \"kms\": null,\n  \"steps\": null,\n  \"cals\": 2000,\n  \"eatenCals\": 0,\n  \"currWeight\": null,\n  \"goalWeight\": null,\n  \"weeklyFitnessDone\": 0.0,\n  \"kmsDone\": 0.0,\n  \"stepsDone\": 0,\n  \"startWeight\": null\n}\n\n ```"
+					},
+					"response": []
+				},
+				{
+					"name": "Pridobitev kalorijskega cilja",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/api/getCalorieGoal",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"getCalorieGoal"
+							]
+						},
+						"description": "## Pregled\n\nIz podatkovne baze poskušamo pridobiti cilj tipa \"C\" za podanega uporabnika, če ta obstaja. Uporabljamo ga ko avtomatsko posodabljamo kalorijski cilj glede na dodane obroke.\n\n**Metoda in pot**\n\n- `GET http://localhost:8083/api/getCalorieGoal`\n    \n\n**Pričakovano telo zahteve:**\n\n- `UserId`: identifikator uporabnika, za katerega iščemo kalorijski cilj, če ta obstaja."
+					},
+					"response": []
+				},
+				{
+					"name": "Posodabljanje napredka cilj kalorij",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/api/updateProgressCalories",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"updateProgressCalories"
+							]
+						},
+						"description": "## Pregled\n\nZ klicem posodabljamo obstoječ kalorijski cilj.\n\n**Metoda in pot**\n\n- `PUT http://localhost:8083/api/updateProgressCalories`\n    \n\n**Pričakovano telo zahteve:**\n\n- `id` (Long): identifikator cilja, katerega želimo posodobiti.\n    \n- `eatenCalories` (Integer): število zavžitih oziroma porabljenih kalorij. S tem številom posodabljamo trenutno število zavžitih kalorij."
+					},
+					"response": []
+				},
+				{
+					"name": "Posodabljanje napredka cilj teze",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/api/updateProgressWeight",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"updateProgressWeight"
+							]
+						},
+						"description": "## Pregled\n\nZ klicem posodabljamo obstoječ cilj z ciljno težo.\n\n**Metoda in pot**\n\n- `PUT http://localhost:8083/api/updateProgressWeight`\n    \n\n**Pričakovano telo zahteve:**\n\n- `id` (Long): identifikator cilja, katerega želimo posodobiti.\n    \n- `newWeight` (Double): nova trenutna teža uporabnika."
+					},
+					"response": []
+				},
+				{
+					"name": "Posodabljanje fitnes cilja",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/api/updateProgressFitness",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"updateProgressFitness"
+							]
+						},
+						"description": "## Pregled\n\nZ klicem posodabljamo obstoječ fitnes cilj.\n\n**Metoda in pot**\n\n- `PUT http://localhost:8083/api/upradeProgreeFitness`\n    \n\n**Pričakovano telo zahteve:**\n\n- `id` (Long): identifikator cilja, katerega želimo posodobiti.\n    \n- `num`(Double): število ima različne pomene glede na to kakšnega tipa je fitnes cilj. Če je tipa \"tedenske telovadbe\" pomeni koliko telovadb želimo dodati naenkrat, če je \"pretečeni/prehojeni kilometri\" pomeni koliko kilometrov dodajamo sier pa pomeni koliko korakov smo dodali k dosedanjim zabeleženim korakom."
+					},
+					"response": []
+				},
+				{
+					"name": "Posodabljanje statusa cilja",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/api/complete",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"complete"
+							]
+						},
+						"description": "## Pregled\n\nZ klicem posodabljamo status obstoječega cilja.\n\n**Metoda in pot**\n\n- `PUT http://localhost:8083/api/complete`\n    \n\n**Pričakovano telo zahteve:**\n\n- `id` (Long): identifikator cilja, katerega želimo posodobiti."
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
